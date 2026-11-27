@@ -25,8 +25,8 @@ Future<T> withRetry<T>(
         onLog?.call('Attempt ${i + 1} failed. Giving up.');
         rethrow;
       }
-      final base = 400 * (1 << i); // exponential: 400, 800, 1600, 3200 ms
-      final delay = base + Random().nextInt(base); // jitter
+      final base = 400 * (1 << i); 
+      final delay = base + Random().nextInt(base); 
       onLog?.call('Attempt ${i + 1} failed. Retrying in $delay ms');
       await Future.delayed(Duration(milliseconds: delay));
     }
