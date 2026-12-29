@@ -1,30 +1,46 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:admd/auth/auth_service.dart';
+import 'package:admd/screens/login_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
-import 'package:admd/main.dart';
+class MockAuthService extends Mock implements AuthService {}
+
+class MockUserCredential extends Mock implements UserCredential {}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('LoginScreen toggles Sign In / Sign Up and renders auth errors',
+      (tester) async {
+    final authService = MockAuthService();
+    when(() => authService.signIn('a@b.com', 'wrong'))
+        .thenThrow('Invalid email or password.');
+    when(() => authService.signUp('new@b.com', 'password123'))
+        .thenAnswer((_) async {});
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      MaterialApp(home: LoginScreen(authService: authService)),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.enterText(find.byKey(const Key('email_field')), 'a@b.com');
+    await tester.enterText(find.byKey(const Key('password_field')), 'wrong');
+    await tester.tap(find.byKey(const Key('email_submit_button')));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Invalid email or password.'), findsOneWidget);
+
+    // Toggle to Sign Up
+    await tester.tap(find.text('Sign Up'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('email_field')), 'new@b.com');
+    await tester.enterText(
+      find.byKey(const Key('password_field')),
+      'password123',
+    );
+    await tester.tap(find.byKey(const Key('email_submit_button')));
+    await tester.pumpAndSettle();
+
+    verify(() => authService.signUp('new@b.com', 'password123')).called(1);
   });
 }

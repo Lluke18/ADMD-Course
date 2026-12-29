@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "866577192263",
+    "project_id": "admd-lab06-app",
+    "storage_bucket": "admd-lab06-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:866577192263:android:a4844eda1a7b5f1f3a6862",
+        "android_client_info": {
+          "package_name": "com.example.admd"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "866577192263-ailg1p6elijq8lr9sqnqum1b2lt5ekf5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.admd",
+            "certificate_hash": "cb378efe0f8e4818114d0251e265d8498308e994"
+          }
+        },
+        {
+          "client_id": "866577192263-ic6tt82m0svtlfplk4o8m7k7j6c82hmn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBINkwVQ0YIYgBaYXnafLCShm-6A6JJX6Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "866577192263-ic6tt82m0svtlfplk4o8m7k7j6c82hmn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "866577192263-mfmbdohovu1f2vukf8n0nrude5k9eoj8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.admd"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
